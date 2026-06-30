@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaibhav Nrupnarayan — Project Engineer & Embedded Systems</title>
+<style>
+  :root{
+    --bg: #fbfaf8;
+    --bg-alt: #f3f1ec;
+    --ink: #1c2430;
+    --ink-soft: #4b5563;
+    --ink-faint: #8b93a1;
+    --rule: #e2e0d9;
+    --navy: #1f3a5f;
+    --navy-deep: #16293f;
+    --accent: #9c7a3c;
+    --font-display: 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  }
+
+  * { box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection{ background: var(--navy); color: #fff; }
+  a{ color: inherit; }
+
+  .container{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(251,250,248,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 20px 32px;
+    max-width: 980px; margin:0 auto;
+  }
+  .nav-mark{
+    font-family: var(--font-display);
+    font-size: 18px; font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--navy-deep);
+  }
+  .nav-links{ display:flex; gap: 32px; list-style:none; }
+  .nav-links a{
+    font-size: 13.5px; text-decoration:none; letter-spacing:0.02em;
+    color: var(--ink-soft);
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .nav-links a:hover{ color: var(--navy-deep); border-color: var(--accent); }
+  .nav-links a:focus-visible{ outline: 2px solid var(--accent); outline-offset:3px; }
+  @media (max-width:680px){ .nav-links{ display:none; } }
+
+  /* ---------- Hero ---------- */
+  header.hero{ padding: 100px 0 76px; border-bottom: 1px solid var(--rule); }
+  .eyebrow{
+    font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600;
+    margin-bottom: 24px;
+  }
+  h1.title{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(36px, 5.4vw, 58px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--navy-deep);
+    max-width: 760px;
+  }
+  .hero-role{
+    margin-top: 14px;
+    font-size: 19px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .hero-sub{
+    margin-top: 22px;
+    max-width: 600px;
+    font-size: 16.5px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .hero-meta{
+    margin-top: 36px;
+    display:flex; flex-wrap:wrap; gap: 10px 0;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .hero-meta span, .hero-meta a{
+    padding: 0 18px;
+    border-right: 1px solid var(--rule);
+    text-decoration: none;
+  }
+  .hero-meta span:first-child, .hero-meta a:first-child{ padding-left:0; }
+  .hero-meta *:last-child{ border-right:none; }
+  .hero-meta a:hover{ color: var(--navy-deep); }
+
+  /* ---------- Section shell ---------- */
+  section{ padding: 76px 0; border-bottom: 1px solid var(--rule); }
+  .section-head{
+    display:flex; align-items:baseline; gap: 14px; margin-bottom: 44px;
+  }
+  .section-num{
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 13px;
+  }
+  .section-title{
+    font-family: var(--font-display);
+    font-size: 24px; font-weight: 600;
+    color: var(--navy-deep);
+  }
+
+  /* ---------- Summary ---------- */
+  .summary-text{
+    font-size: 19px; line-height: 1.8; color: var(--ink);
+    max-width: 740px;
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+  .summary-text b{ color: var(--navy-deep); font-weight: 600; }
+
+  /* ---------- Experience ---------- */
+  .job{
+    display:grid;
+    grid-template-columns: 190px 1fr;
+    gap: 28px;
+    padding: 32px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .job:first-of-type{ border-top:none; padding-top:0; }
+  @media (max-width:680px){ .job{ grid-template-columns: 1fr; gap:6px; } }
+  .job-period{
+    font-family: var(--font-mono);
+    font-size: 12.5px; color: var(--ink-faint);
+    letter-spacing: 0.03em; padding-top: 3px;
+  }
+  .job-role{ font-size: 18px; font-weight: 600; color: var(--navy-deep); margin-bottom: 3px; }
+  .job-org{ font-size: 14.5px; color: var(--accent); font-weight: 500; margin-bottom: 16px; }
+  .job ul{ list-style:none; }
+  .job li{
+    position: relative; padding-left: 18px; margin-bottom: 10px;
+    font-size: 15px; line-height: 1.65; color: var(--ink-soft);
+  }
+  .job li::before{
+    content:''; position:absolute; left:0; top:9px; width:6px; height:6px;
+    border-radius: 50%; background: var(--navy);
+  }
+
+  /* ---------- Projects ---------- */
+  .projects-grid{
+    display:grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  @media (max-width:680px){ .projects-grid{ grid-template-columns: 1fr; } }
+  .project-card{
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 30px;
+    display:flex; flex-direction:column;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  .project-card:hover{ box-shadow: 0 8px 24px rgba(28,36,48,0.07); transform: translateY(-2px); }
+  .project-top{ margin-bottom: 12px; }
+  .project-period{
+    font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint);
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display:block;
+  }
+  .project-name{ font-size: 17px; font-weight: 600; color: var(--navy-deep); line-height:1.35; }
+  .project-desc{ font-size: 14.5px; line-height:1.68; color: var(--ink-soft); flex-grow:1; margin-top: 12px; }
+  .project-link{
+    margin-top:18px; font-size: 13.5px; font-weight: 600;
+    color: var(--navy); text-decoration:none;
+    display:inline-flex; align-items:center; gap:6px; width: fit-content;
+    border-bottom: 1px solid var(--navy);
+    padding-bottom: 1px;
+  }
+  .project-link:hover{ color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- Skills ---------- */
+  .skills-wrap{ display:flex; flex-direction:column; gap: 30px; }
+  .skill-row{ display:grid; grid-template-columns: 160px 1fr; gap: 20px; align-items:start; }
+  @media (max-width:680px){ .skill-row{ grid-template-columns:1fr; gap:10px; } }
+  .skill-label{
+    font-size: 13.5px; font-weight: 600; letter-spacing:0.03em;
+    color: var(--navy-deep); padding-top: 8px;
+  }
+  .chip-row{ display:flex; flex-wrap:wrap; gap: 10px; }
+  .chip{
+    font-size: 13.5px;
+    padding: 8px 16px;
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    color: var(--ink);
+    background: #fff;
+  }
+  .chip.soft{ color: var(--ink-soft); background: var(--bg-alt); border-color: var(--bg-alt); }
+
+  /* ---------- Education ---------- */
+  .edu-item{
+    display:grid; grid-template-columns: 190px 1fr; gap:28px;
+    padding: 26px 0; border-top: 1px solid var(--rule);
+  }
+  .edu-item:first-of-type{ border-top:none; padding-top:0; }
+  @media (max-width:680px){ .edu-item{ grid-template-columns:1fr; gap:6px; } }
+  .edu-period{ font-family: var(--font-mono); font-size:12.5px; color: var(--ink-faint); padding-top:3px; }
+  .edu-degree{ font-size:16.5px; font-weight:600; color: var(--navy-deep); margin-bottom:4px; }
+  .edu-school{ font-size: 14.5px; color: var(--ink-soft); }
+
+  /* ---------- Footer / contact ---------- */
+  footer{ padding: 80px 0 56px; background: var(--navy-deep); }
+  footer .section-num{ color: #c9a35f; }
+  footer .section-title{ color: #fff; }
+  .footer-title{
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.6vw, 36px);
+    font-weight: 600;
+    color: #fff; margin-bottom: 30px; max-width: 580px; line-height: 1.3;
+  }
+  .footer-links{ display:flex; flex-wrap:wrap; gap: 14px; }
+  .footer-links a{
+    font-size: 14px; font-weight: 600;
+    text-decoration:none; color: var(--navy-deep);
+    background: #fff;
+    padding: 12px 22px;
+    border-radius: 4px;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .footer-links a:hover{ transform: translateY(-2px); background: #f0e9da; }
+  .footer-links a.outline{
+    background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3);
+  }
+  .footer-links a.outline:hover{ background: rgba(255,255,255,0.08); }
+  .footer-foot{
+    margin-top: 64px; font-size: 12.5px;
+    color: rgba(255,255,255,0.45); letter-spacing: 0.03em;
+  }
+
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-mark">Vaibhav Nrupnarayan</div>
+    <ul class="nav-links">
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">Pune, India — Open to opportunities</div>
+    <h1 class="title">Vaibhav Nrupnarayan</h1>
+    <div class="hero-role">Project Engineer &amp; Facility Executive · B.Tech. Electronics &amp; Telecommunication</div>
+    <p class="hero-sub">
+      Bridging industrial project management and embedded systems design — from SAP-driven procurement on the factory floor to PCB schematics on the bench.
+    </p>
+    <div class="hero-meta">
+      <span>+91-7083904465</span>
+      <span>vaibhavnrupnarayan2021@gmail.com</span>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section id="summary">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <span class="section-title">Summary</span>
+    </div>
+    <p class="summary-text">
+      Results-driven Graduate Apprentice with hands-on experience in <b>project management</b>,
+      <b>SAP ERP</b>, procurement, and industrial automation at Bosch Chassis Systems.
+      As an Electronics &amp; Telecommunication Engineering graduate, brings a keen interest in
+      <b>embedded systems</b>, with a strong foundation in electronics design and PCB development.
+    </p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <span class="section-title">Work Experience</span>
+    </div>
+
+    <div class="job">
+      <div class="job-period">Sep 2025 — Present</div>
+      <div>
+        <div class="job-role">Graduate Apprentice — Project Engineer &amp; Facility Executive</div>
+        <div class="job-org">Bosch Chassis Systems, Pune</div>
+        <ul>
+          <li>Developed project plans, budgets, and timelines; secured financial approvals in coordination with Finance.</li>
+          <li>Managed end-to-end procurement of electrical and automation components using SAP ERP, including sourcing, vendor coordination, and negotiations — ensuring timely execution and optimized material costs.</li>
+          <li>Coordinated with vendors for technical discussions, requirements gathering, and project execution.</li>
+          <li>Maintained project documentation, data tracking, and reports using MS Excel, Word, and PowerPoint.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-period">Jan 2025 — Jun 2025</div>
+      <div>
+        <div class="job-role">Internship — Electrical Engineering</div>
+        <div class="job-org">Logicon Facility Management, Pune</div>
+        <ul>
+          <li>Gained hands-on exposure to electrical facility management systems and operations in an industrial environment at Eon IT Park, supporting day-to-day engineering and compliance activities.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-period">May 2024 — Jan 2025</div>
+      <div>
+        <div class="job-role">Internship — Embedded Developer</div>
+        <div class="job-org">Abhinav Automation</div>
+        <ul>
+          <li>Designed and developed an IoT-based pyrometer encompassing full PCB design (schematics and layout) and firmware development for display control and analog interface management to ensure accurate temperature readings.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <span class="section-title">Projects</span>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-period">Mar 2026 — Present</span>
+          <div class="project-name">AI-Based Compressor Management System</div>
+        </div>
+        <div class="project-desc">
+          Implemented an AI-based software solution that analyzes air consumption patterns across shifts, dynamically regulates pressure based on forecast and demand, and enables remote ON/OFF control — resulting in a significant reduction in electrical power consumption.
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-period">Nov 2025 — Mar 2026</span>
+          <div class="project-name">Increasing Capacity of High-Pressure Air Line</div>
+        </div>
+        <div class="project-desc">
+          Enhanced the high-pressure air system by integrating a GA 75 compressor (8.8 bar), raising total capacity by 33%. Led requirement analysis, project planning, vendor coordination, SAP budgeting, and full execution.
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-period">Jun — Sep 2024</span>
+          <div class="project-name">Pyrometer — Universal Temperature Sensor Interface Board</div>
+        </div>
+        <div class="project-desc">
+          Developed a temperature monitoring system using RTD and thermocouple sensors with a real-time OLED display. Handled PCB design, firmware development, and sensor interfacing.
+        </div>
+        <a class="project-link" href="#" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-period">Jun — Dec 2024</span>
+          <div class="project-name">Agribot — Plantation &amp; AI-Driven Quality Insight</div>
+        </div>
+        <div class="project-desc">
+          Built an AI and IoT-based agribot for automated rice planting and crop quality analysis using sensors and image processing, improving agricultural efficiency and productivity.
+        </div>
+        <a class="project-link" href="#" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <span class="section-title">Skills</span>
+    </div>
+
+    <div class="skills-wrap">
+      <div class="skill-row">
+        <div class="skill-label">Engineering</div>
+        <div class="chip-row">
+          <span class="chip">C++</span>
+          <span class="chip">Embedded C</span>
+          <span class="chip">KiCad</span>
+          <span class="chip">Circuit &amp; PCB Design</span>
+          <span class="chip">STM32 IDE</span>
+          <span class="chip">Git / GitHub</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">Operations</div>
+        <div class="chip-row">
+          <span class="chip">SAP ERP</span>
+          <span class="chip">Procurement</span>
+          <span class="chip">Sourcing</span>
+          <span class="chip">Negotiations</span>
+          <span class="chip">MS Excel / Word / PowerPoint</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-label">Soft Skills</div>
+        <div class="chip-row">
+          <span class="chip soft">Project Management</span>
+          <span class="chip soft">Leadership</span>
+          <span class="chip soft">Communication</span>
+          <span class="chip soft">Teamwork</span>
+          <span class="chip soft">Adaptability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <span class="section-title">Education</span>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-period">Dec 2021 — Jul 2025</div>
+      <div>
+        <div class="edu-degree">B.Tech. — Electronics &amp; Telecommunication Engineering</div>
+        <div class="edu-school">GH Raisoni College of Engineering and Management, Pune</div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-period">May 2019 — Aug 2021</div>
+      <div>
+        <div class="edu-degree">HSC — 12th Boards</div>
+        <div class="edu-school">Baba Saheb Utangale Junior College of Science, Akola</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">06</span>
+      <span class="section-title">Contact</span>
+    </div>
+    <div class="footer-title">Let's connect on a project, a circuit, or a procurement plan that needs sorting.</div>
+    <div class="footer-links">
+      <a href="mailto:vaibhavnrupnarayan2021@gmail.com">Email Me</a>
+      <a class="outline" href="tel:+917083904465">+91-7083904465</a>
+      <a class="outline" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="outline" href="#" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-foot">Vaibhav Nrupnarayan — Talwade, Near Nigdi, Pune 411062</div>
+  </div>
+</footer>
+
+</body>
+</html>
